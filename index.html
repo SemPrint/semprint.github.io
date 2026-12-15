@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Betaalbare 3D-prints op bestelling. Upload je bestand, kies je materiaal en ontvang je print thuis.">
+<meta name="theme-color" content="#ffffff">
+<title>semprint.nl — Snel. Betaalbaar. Geprint &amp; verzonden.</title>
+<style>
+:root{--ink:#101c30;--muted:#465064;--orange:#ff5a0a;--orange2:#f34b00;--line:#e9ebef;--pale:#f7f8fa;--white:#fff;--green:#00a878;--shadow:0 12px 34px rgba(16,28,48,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+header{height:82px;border-bottom:1px solid #f0f1f3;background:#fff;display:flex;align-items:center}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font-size:29px;font-weight:800;letter-spacing:-1.3px;white-space:nowrap}
+.brand svg{width:37px;height:37px}
+.brand .sem{color:var(--ink)}.brand .print{color:var(--orange)}.brand small{font-size:.72em;letter-spacing:-.7px}
+nav{display:flex;gap:34px;align-items:center;font-size:13px;font-weight:600}
+nav a:hover{color:var(--orange)}
+.actions{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:7px;padding:13px 18px;font-size:13px;font-weight:750;border:1px solid transparent;cursor:pointer;transition:.18s}
+.btn-primary{background:var(--orange);color:white;box-shadow:0 5px 12px #ff5a0a20}
+.btn-primary:hover{background:var(--orange2);transform:translateY(-1px)}
+.btn-outline{border-color:#d8dce3;background:white;color:var(--ink)}
+.btn-outline:hover{border-color:var(--orange);color:var(--orange)}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:center;padding:56px 0 42px;min-height:475px}
+.hero-copy{padding-left:6px;position:relative;z-index:1}
+h1{font-size:clamp(38px,4.6vw,51px);line-height:1.13;letter-spacing:-2px;margin:0 0 22px;font-weight:850}
+h1 span{display:block;color:var(--orange)}
+.lead{font-size:17px;line-height:1.65;color:#303b4e;max-width:390px;margin:0 0 22px}
+.checks{display:flex;flex-wrap:wrap;gap:20px;margin:22px 0 30px;font-size:12px;font-weight:700}
+.checks span{display:flex;align-items:center;gap:7px}
+.check{color:var(--orange);font-size:20px;font-weight:900}
+.hero-buttons{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.hero-buttons .btn{padding:16px 23px;font-size:15px}
+.text-link{font-size:13px;font-weight:700}
+.text-link:hover{color:var(--orange)}
+.rating{display:flex;align-items:center;gap:8px;margin-top:33px;font-size:11px;font-weight:650}
+.star{color:#00b67a;font-size:19px}
+.stars{display:inline-flex;gap:2px;color:white}
+.stars i{font-style:normal;background:#00b67a;padding:2px 3px;font-size:10px}
+.hero-art{position:relative;min-height:365px;display:flex;align-items:center;justify-content:center}
+.hero-art:before{content:"";position:absolute;width:90%;height:80%;background:radial-gradient(ellipse,#f2f3f5 0%,#fff0 70%);filter:blur(12px)}
+.hero-art svg{width:100%;max-width:590px;height:auto;position:relative;overflow:visible}
+.price-bubble{position:absolute;right:4%;top:3%;width:112px;height:112px;border-radius:50%;background:#fff;box-shadow:0 7px 30px #15223818;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;font-size:12px;font-weight:700}
+.price-bubble strong{font-size:25px;color:var(--orange);margin:4px 0}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:27px 18px;background:#fff;border:1px solid #f0f1f3;border-radius:14px;box-shadow:var(--shadow)}
+.benefit{display:flex;gap:15px;padding:8px 18px;border-right:1px solid var(--line);align-items:flex-start}
+.benefit:last-child{border:0}
+.benefit svg{width:39px;height:39px;flex:none;color:var(--orange)}
+.benefit h3{font-size:15px;margin:2px 0 8px}
+.benefit p{font-size:11px;line-height:1.7;color:#333d4e;margin:0;max-width:175px}
+.section{padding:44px 0}
+.section h2{text-align:center;font-size:25px;letter-spacing:-.6px;margin:0 0 32px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:25px}
+.step{text-align:center;position:relative}
+.step-visual{height:150px;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:12px}
+.step-visual svg{max-width:190px;width:100%;height:145px}
+.number{position:absolute;top:3px;left:calc(50% - 87px);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font-weight:800;z-index:1}
+.step h3{font-size:15px;margin:8px 0 10px}
+.step p{font-size:12px;line-height:1.7;color:#384254;margin:0 auto;max-width:220px}
+.materials{border:1px solid #f0f1f3;border-radius:14px;padding:24px 27px 26px;box-shadow:0 5px 25px #101c3008;margin:0 0 34px}
+.material-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+.material-head h2{font-size:18px;margin:0}
+.material-head a{font-size:12px;font-weight:700}
+.material-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.material{background:#f6f7f8;border-radius:9px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;min-height:80px;overflow:hidden}
+.material strong{display:block;font-size:14px;margin-bottom:6px}
+.material span{display:block;font-size:11px;line-height:1.5;color:#333d4e}
+.material svg{width:64px;height:58px;flex:none}
+.cta{background:#101d30;color:white;border-radius:8px 8px 0 0;padding:35px 0 38px;overflow:hidden}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:30px;position:relative}
+.cta h2{font-size:25px;letter-spacing:-.5px;margin:0 0 9px}
+.cta p{font-size:14px;margin:0 0 22px;color:#f1f3f7}
+.cta-perks{display:flex;gap:27px;align-items:center;font-size:11px;font-weight:650;position:relative;z-index:1}
+.cta-perks span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.cta-perks svg{width:22px;height:22px;color:var(--orange)}
+.cta-mark{width:230px;height:180px;position:absolute;right:-8px;top:-25px;opacity:.85}
+footer{padding:20px 0;color:#7a8290;font-size:11px}
+footer .wrap{display:flex;justify-content:space-between;gap:15px}
+.mobile-menu{display:none}
+#file{display:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 17px;border-radius:9px;box-shadow:var(--shadow);font-size:13px;display:none;z-index:10;max-width:calc(100% - 30px)}
+.toast.show{display:block}
+@media(max-width:850px){
+ .wrap{width:min(100% - 38px,680px)}header{height:70px}nav{display:none}.brand{font-size:25px}.actions .btn-outline{display:none}
+ .hero{grid-template-columns:1fr;gap:0;padding:44px 0 25px}.hero-copy{padding:0}.hero-art{min-height:300px;grid-row:1}.hero-copy{grid-row:2}.price-bubble{right:7%;top:0;width:95px;height:95px}
+ .benefits{grid-template-columns:repeat(2,1fr);padding:15px}.benefit{padding:15px 10px}.benefit:nth-child(2){border-right:0}.benefit:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .steps{grid-template-columns:repeat(2,1fr);row-gap:30px}.material-grid{grid-template-columns:repeat(2,1fr)}
+ .cta-inner{display:block}.cta-perks{margin-top:25px;flex-wrap:wrap;gap:15px}.cta-mark{right:-55px;top:0;opacity:.35}
+}
+@media(max-width:480px){
+ .wrap{width:calc(100% - 30px)}.actions .btn{padding:10px 12px;font-size:11px}.brand{font-size:22px;gap:6px}.brand svg{width:31px}
+ h1{font-size:38px;letter-spacing:-1.6px}.lead{font-size:15px}.checks{gap:12px;font-size:11px}
+ .hero-art{min-height:235px;margin:0 -8px}.hero-buttons{gap:14px}.hero-buttons .btn{padding:14px 16px}
+ .rating{flex-wrap:wrap;margin-top:25px}.benefits{grid-template-columns:1fr}.benefit{border-right:0;border-bottom:1px solid var(--line)!important}.benefit:last-child{border-bottom:0!important}
+ .section{padding:35px 0}.section h2{margin-bottom:25px}.steps{gap:24px 12px}.step-visual{height:115px}.step-visual svg{height:112px}.number{left:calc(50% - 67px)}
+ .step h3{font-size:13px}.step p{font-size:11px}.materials{padding:18px 14px}.material-grid{gap:9px}.material{padding:9px;min-height:75px}.material svg{width:45px}
+ .material-head h2{font-size:16px}.material-head a{font-size:10px}.cta{padding:30px 0}.cta h2{font-size:23px}.cta-perks{font-size:10px}
+ footer .wrap{display:block}footer span{display:block;margin:5px 0}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#" aria-label="semprint.nl home">
+   <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 2.8 35.5 11.5v17L20 37.2 4.5 28.5v-17L20 2.8Z" stroke="#ff5a0a" stroke-width="2.7" stroke-linejoin="round"/><path d="m4.8 11.7 15.1 8.6 15.3-8.6M20 20.3v16.1M12.5 7.1l15.1 8.7v8.4l-15.1 8.6" stroke="#ff5a0a" stroke-width="2" stroke-linejoin="round"/></svg>
+   <span><span class="sem">sem</span><span class="print">print</span><small>.nl</small></span>
+  </a>
+  <nav aria-label="Hoofdnavigatie">
+   <a href="#hoe">Hoe het werkt</a><a href="#prijzen">Prijzen</a><a href="#voorbeelden">Voorbeelden</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="actions"><a class="btn btn-outline" href="#inloggen">Inloggen</a><button class="btn btn-primary upload" type="button">Bestand uploaden</button></div>
+ </div>
+</header>
+<main>
+ <section class="wrap hero">
+  <div class="hero-copy">
+   <h1>Snel. Betaalbaar.<span>Geprint &amp; verzonden.</span></h1>
+   <p class="lead">Upload je 3D-bestand, wij printen het snel en betaalbaar en sturen het naar je op.</p>
+   <div class="checks"><span><b class="check">✓</b>Snel geleverd</span><span><b class="check">✓</b>Scherpe prijzen</span><span><b class="check">✓</b>Veilig verzonden</span></div>
+   <div class="hero-buttons"><button class="btn btn-primary upload" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>Bestand uploaden</button><a class="text-link" href="#voorbeelden">Of bekijk voorbeelden →</a></div>
+   </div>
+  <div class="hero-art" aria-label="Voorbeeld van 3D-geprinte producten en verzenddoos">
+   <div class="price-bubble">VANAF<strong>€ 2,95</strong>per print</div>
+   <svg viewBox="0 0 620 390" role="img" aria-label="3D-geprinte vaas, technisch onderdeel, tandwiel en semprint verzenddoos">
+    <defs>
+     <linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9c99e"/><stop offset="1" stop-color="#b98753"/></linearGradient>
+     <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b7834e"/><stop offset="1" stop-color="#d4aa7a"/></linearGradient>
+     <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7a19"/><stop offset="1" stop-color="#e94700"/></linearGradient>
+     <linearGradient id="black" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#555b60"/><stop offset="1" stop-color="#090d12"/></linearGradient>
+     <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <ellipse cx="330" cy="350" rx="270" ry="20" fill="#9ba0a7" opacity=".18" filter="url(#shadow)"/>
+    <!-- cardboard shipping box -->
+    <path d="M250 85 420 55 568 95 395 132Z" fill="#f1d8b6"/>
+    <path d="m250 85 145 47v211L250 294Z" fill="url(#box)"/>
+    <path d="m395 132 173-37v203l-173 45Z" fill="url(#side)"/>
+    <path d="m250 85 170-31 148 41-173 37Z" fill="#e8c79e"/>
+    <path d="m395 132 0 214" stroke="#9c7047" stroke-width="2" opacity=".35"/>
+    <path d="m420 54 0 78M250 85l145 47" stroke="#ad8054" stroke-width="2" opacity=".4"/>
+    <g transform="translate(420 202) skewY(-11)" fill="#111c2c">
+     <path d="M0 0 15-9 30 0v18L15 27 0 18Z" fill="none" stroke="#111c2c" stroke-width="3"/>
+     <path d="m0 0 15 9 15-9M15 9v18" fill="none" stroke="#111c2c" stroke-width="2"/>
+     <text x="39" y="16" font-size="24" font-weight="800" letter-spacing="-1">semprint.nl</text>
+    </g>
+    <!-- orange lattice vase -->
+    <g transform="translate(45 166)">
+     <path d="M44 0 Q38 14 29 32 L9 154 Q7 170 24 176 L91 176 Q108 170 105 154 L85 32 Q76 14 72 0Z" fill="url(#orange)"/>
+     <path d="M44 0 Q58 6 72 0" fill="none" stroke="#d94100" stroke-width="4"/>
+     <g fill="none" stroke="#ffb16e" stroke-width="2.3" opacity=".85">
+      <path d="M36 21 80 159M29 45 89 146M22 75 96 128M18 105 101 110M15 137 98 85M26 158 89 57M40 170 79 31"/>
+      <path d="M80 21 36 159M88 45 27 146M96 75 20 128M100 105 15 110M102 137 18 85M92 158 28 57M78 170 38 31"/>
+      <path d="M28 34h56M24 55h66M20 80h75M16 108h84M13 137h91M20 160h78"/>
+     </g>
+    </g>
+    <!-- black mechanical bracket -->
+    <g transform="translate(145 260)">
+     <path d="M18 54 26 10q3-14 17-13l53 6q14 2 17 17l-3 17 32 19q13 8 7 22l-5 11-68-8-30 14-39-5Q-4 78 2 62Z" fill="url(#black)" stroke="#080c11" stroke-width="3"/>
+     <path d="m28 47 10-35q2-6 10-5l41 5q8 2 8 10l-2 17M65 83l-1-30q0-12 11-12h25" fill="none" stroke="#72777b" stroke-width="4"/>
+     <circle cx="49" cy="29" r="13" fill="#111820" stroke="#6b7177" stroke-width="5"/>
+     <circle cx="112" cy="64" r="13" fill="#10161d" stroke="#6b7177" stroke-width="5"/>
+     <circle cx="49" cy="29" r="5" fill="#090d12"/><circle cx="112" cy="64" r="5" fill="#090d12"/>
+    </g>
+    <!-- white gear -->
+    <g transform="translate(430 278)">
+     <path d="M0-48 12-45 18-56 31-48 30-35 42-29 54-35 61-20 52-10 56 3 69 8 64 25 50 26 43 38 47 51 31 59 21 49 8 52 1 65-16 60-18 46-31 39-44 44-53 29-44 18-48 5-61 0-56-17-42-19-35-32-39-45-24-54-14-44Z" fill="#e7e8e8" stroke="#c6c8c9" stroke-width="2"/>
+     <circle r="24" fill="#b9bdc0"/><circle r="12" fill="#fff"/>
+    </g>
+   </svg>
+  </div>
+ </section>
+ <section class="wrap benefits" aria-label="Onze voordelen">
+  <article class="benefit"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="24" cy="24" r="19"/><path d="M24 12v13l9 6"/></svg><div><h3>Snel</h3><p>Je print wordt meestal binnen 1-3 werkdagen verzonden.</p></div></article>
+  <article class="benefit"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="24" cy="24" r="19"/><path d="M29 16c-2-3-11-3-12 2-2 8 13 4 13 12 0 6-10 8-15 3M24 10v28"/></svg><div><h3>Betaalbaar</h3><p>Scherpe prijzen, geen verborgen kosten. Topkwaliteit voor minder.</p></div></article>
+  <article class="benefit"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 13h26v22H3zM29 20h8l8 9v6H29z"/><circle cx="13" cy="37" r="4"/><circle cx="37" cy="37" r="4"/><path d="M34 20v9h11M8 19h15M8 25h11"/></svg><div><h3>Verzonden</h3><p>Wij verpakken je print zorgvuldig en sturen het naar je toe.</p></div></article>
+  <article class="benefit"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M24 4 41 11v12c0 11-7 17-17 21C14 40 7 34 7 23V11Z"/></svg><div><h3>Veilig</h3><p>We controleren elk bestand en zorgen voor een geslaagd resultaat.</p></div></article>
+ </section>
+ <section class="wrap section" id="hoe">
+  <h2>Zo werkt het</h2>
+  <div class="steps">
+   <article class="step"><div class="step-visual"><span class="number">1</span><svg viewBox="0 0 190 145"><rect x="17" y="13" width="156" height="103" rx="6" fill="#111d30"/><rect x="23" y="19" width="144" height="91" rx="2" fill="#e9edf0"/><path d="M75 116h40l7 10H68Z" fill="#18253a"/><path d="m89 45 22 9v28l-22 9-22-9V54Z" fill="#858b91"/><path d="m89 45 22 9-22 10-22-10Z" fill="#b9bec2"/><path d="M67 54v28l22 9V64Z" fill="#727a82"/><path d="m111 54v28l-22 9V64Z" fill="#969da3"/><circle cx="88" cy="65" r="5" fill="#d9dde0"/></svg></div><h3>Upload je bestand</h3><p>Upload je .STL of .3MF bestand en ontvang direct een prijs.</p></article>
+   <article class="step"><div class="step-visual"><span class="number">2</span><svg viewBox="0 0 190 145"><rect x="17" y="13" width="156" height="103" rx="6" fill="#111d30"/><rect x="23" y="19" width="144" height="91" rx="2" fill="#f8f9fa"/><rect x="31" y="28" width="128" height="13" rx="2" fill="#e7eaed"/><circle cx="39" cy="56" r="4" fill="#ff5a0a"/><path d="M49 56h47M49 61h33" stroke="#aab1b9" stroke-width="3"/><circle cx="39" cy="77" r="4" fill="#ff5a0a"/><path d="M49 77h47M49 82h33" stroke="#aab1b9" stroke-width="3"/><rect x="111" y="48" width="45" height="48" rx="4" fill="#eceff1"/><path d="m132 57 13 5v18l-13 6-13-6V62Z" fill="#a5abb0"/><path d="m132 57 13 5-13 6-13-6Z" fill="#c6cbd0"/><path d="M132 68v18" stroke="#8a9299" stroke-width="2"/><path d="M77 116h36l7 10H70Z" fill="#18253a"/></svg></div><h3>Krijg je offerte</h3><p>Kies de opties en verzendmethode.</p></article>
+   <article class="step"><div class="step-visual"><span class="number">3</span><svg viewBox="0 0 190 145"><path d="M39 22h111v93H39z" fill="none" stroke="#171e26" stroke-width="7"/><path d="M47 29h95v78H47z" fill="#f4f5f6" stroke="#343a40" stroke-width="2"/><path d="M39 22 54 10h81l15 12M39 115l15 11h81l15-11" fill="none" stroke="#111820" stroke-width="5"/><path d="M80 46q-8 9-10 24l-4 20q0 8 9 8h34q9 0 8-8l-5-20q-3-15-10-24Z" fill="#ff6a0a"/><path d="m73 55 39 31M69 70l39 20M73 90l31-35M88 97l20-31" stroke="#ffbd89" stroke-width="2" fill="none"/><path d="M89 22V42" stroke="#252b32" stroke-width="4"/><rect x="82" y="37" width="14" height="8" rx="2" fill="#ff5a0a"/></svg></div><h3>Wij printen jouw product</h3><p>Wij gaan aan de slag met jouw print en controleren de kwaliteit.</p></article>
+   <article class="step"><div class="step-visual"><span class="number">4</span><svg viewBox="0 0 190 145"><path d="m27 48 73-29 67 30-72 34Z" fill="#e8c79e"/><path d="m27 48 68 35v50L27 98Z" fill="#c69a68"/><path d="m95 83 72-34v49l-72 35Z" fill="#ad8054"/><path d="m95 83 0 50M27 48l68 35 72-34" stroke="#956b43" stroke-width="2" fill="none"/><path d="m84 25 11-5 12 5-12 5Z" fill="#f2d9b8"/><path d="M95 30v53" stroke="#a77c4f" stroke-width="2" opacity=".6"/><path d="m115 97 25-12" stroke="#8f683f" stroke-width="2" opacity=".7"/></svg></div><h3>Verzonden!</h3><p>Je print wordt veilig verpakt en naar je opgestuurd.</p></article>
+  </div>
+ </section>
+ <section class="cta" id="prijzen">
+  <div class="wrap cta-inner">
+   <div><h2>Klaar om te printen?</h2><p>Upload je bestand en ontvang direct een prijs.</p><button class="btn btn-primary upload" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>Bestand uploaden</button></div>
+   <div class="cta-perks"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m5 5 14 14M9 9l2 2m4 4 1 1"/></svg>Geen verborgen kosten</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 9 4v6c0 6-4 9-9 11-5-2-9-5-9-11V6Z"/><path d="m8 12 3 3 5-6"/></svg>Tevredenheidsgarantie</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-13 5h4"/></svg>Veilig betalen</span></div>
+   <svg class="cta-mark" viewBox="0 0 230 180" fill="none" aria-hidden="true"><g stroke="#ff5a0a" stroke-width="1.2"><path d="m115 8 89 47v67l-89 49-89-49V55Z"/><path d="m115 20 77 41v55l-77 43-77-43V61Z"/><path d="m115 33 65 35v41l-65 36-65-36V68Z"/><path d="m115 46 53 29v27l-53 30-53-30V75Z"/><path d="m115 59 41 23v14l-41 23-41-23V82Z"/></g></svg>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap"><span>© 2026 semprint.nl</span><span>Jij ontwerpt. Wij printen. Wij verzenden.</span></div></footer>
+<input id="file" type="file" accept=".stl,.3mf,.obj,.step,.stp">
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const picker=document.getElementById('file'),toast=document.getElementById('toast');
+document.querySelectorAll('.upload').forEach(button=>button.addEventListener('click',()=>picker.click()));
+picker.addEventListener('change',()=>{const f=picker.files&&picker.files[0];if(!f)return;toast.textContent=`${f.name} geselecteerd. De echte upload en prijsberekening moeten nog aan een backend worden gekoppeld.`;toast.classList.add('show');});
+</script>
+</body>
+</html>
